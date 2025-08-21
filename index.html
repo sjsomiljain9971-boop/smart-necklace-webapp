@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS Smart Necklace - Advanced Healthcare Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Emergency Alert Modal -->
+    <div id="emergencyModal" class="modal hidden">
+        <div class="modal-content emergency-modal">
+            <div class="emergency-header">
+                <h2>🚨 CRITICAL EMERGENCY DETECTED</h2>
+                <button class="close-btn" onclick="closeEmergencyModal()">&times;</button>
+            </div>
+            <div class="emergency-body">
+                <p id="emergencyMessage">Critical health event detected!</p>
+                <div class="emergency-location">
+                    <strong>📍 Location:</strong> <span id="emergencyLocation">Mumbai, Maharashtra</span>
+                </div>
+                <div class="emergency-actions">
+                    <button class="btn btn--primary emergency-btn" onclick="callEmergency()">📞 Auto-Call 112</button>
+                    <button class="btn btn--secondary" onclick="notifyContacts()">👥 Notify Family</button>
+                    <button class="btn btn--outline" onclick="acknowledgeAlert()">✓ False Alarm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>🛡️ AEGIS</h2>
+            <div class="device-status">
+                <span class="status-dot online"></span>
+                <span>Necklace Connected</span>
+            </div>
+            <div class="battery-indicator">
+                <span>🔋 87%</span>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#dashboard" class="nav-link active" onclick="showSection('dashboard')">📊 Real-Time Dashboard</a></li>
+            <li><a href="#monitoring" class="nav-link" onclick="showSection('monitoring')">💓 Live Monitoring</a></li>
+            <li><a href="#emergency" class="nav-link emergency-nav" onclick="showSection('emergency')">🚨 Emergency Center</a></li>
+            <li><a href="#analytics" class="nav-link" onclick="showSection('analytics')">📈 Health Analytics</a></li>
+            <li><a href="#family" class="nav-link" onclick="showSection('family')">👨‍👩‍👧‍👦 Family Circle</a></li>
+            <li><a href="#medical" class="nav-link" onclick="showSection('medical')">🏥 Medical Portal</a></li>
+            <li><a href="#ai" class="nav-link" onclick="showSection('ai')">🤖 AI Insights</a></li>
+            <li><a href="#gamification" class="nav-link" onclick="showSection('gamification')">🏆 Health Goals</a></li>
+            <li><a href="#smart" class="nav-link" onclick="showSection('smart')">🏠 Smart Features</a></li>
+            <li><a href="#profile" class="nav-link" onclick="showSection('profile')">👤 Patient Profile</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn--outline btn--sm" onclick="toggleTheme()">🌙 Toggle Theme</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Real-Time Dashboard -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1>Real-Time Health Dashboard</h1>
+                <div class="status-summary">
+                    <span class="status status--success">All Systems Normal</span>
+                    <span class="last-sync">Last sync: 30 seconds ago</span>
+                </div>
+            </div>
+            
+            <!-- Critical Vitals Row -->
+            <div class="critical-vitals">
+                <div class="card vital-card critical">
+                    <div class="card__body">
+                        <div class="vital-header">
+                            <h4>💓 Heart Rate</h4>
+                            <span class="vital-trend up">↗️</span>
+                        </div>
+                        <div class="vital-value large">78 <span>BPM</span></div>
+                        <div class="vital-status normal">Normal Sinus Rhythm</div>
+                    </div>
+                </div>
+                
+                <div class="card vital-card critical">
+                    <div class="card__body">
+                        <div class="vital-header">
+                            <h4>🫁 SpO2</h4>
+                            <span class="vital-trend stable">━</span>
+                        </div>
+                        <div class="vital-value large">97 <span>%</span></div>
+                        <div class="vital-status normal">Excellent</div>
+                    </div>
+                </div>
+                
+                <div class="card vital-card critical">
+                    <div class="card__body">
+                        <div class="vital-header">
+                            <h4>🗣️ Throat Health</h4>
+                            <span class="vital-trend stable">━</span>
+                        </div>
+                        <div class="vital-value large">12 <span>Hz</span></div>
+                        <div class="vital-status normal">Normal Swallowing</div>
+                    </div>
+                </div>
+                
+                <div class="card vital-card critical">
+                    <div class="card__body">
+                        <div class="vital-header">
+                            <h4>🤸 Posture</h4>
+                            <span class="vital-trend stable">━</span>
+                        </div>
+                        <div class="vital-value large">85° <span></span></div>
+                        <div class="vital-status normal">Standing Upright</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- 3D Posture Avatar -->
+                <div class="card posture-card">
+                    <div class="card__body">
+                        <h4>🤸 3D Body Posture Avatar</h4>
+                        <div class="posture-avatar">
+                            <div class="avatar-container">
+                                <div class="avatar-body upright">
+                                    <div class="avatar-head"></div>
+                                    <div class="avatar-torso"></div>
+                                    <div class="avatar-arms"></div>
+                                    <div class="avatar-legs"></div>
+                                </div>
+                            </div>
+                            <div class="posture-stats">
+                                <div>Pitch: 5°</div>
+                                <div>Roll: 2°</div>
+                                <div>Yaw: 0°</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Activity & Location -->
+                <div class="card activity-location-card">
+                    <div class="card__body">
+                        <h4>🏃 Current Activity & Location</h4>
+                        <div class="activity-info">
+                            <div class="activity-status">
+                                <span class="activity-icon">🚶‍♂️</span>
+                                <div>
+                                    <strong>Light Walking</strong>
+                                    <p>2,900 steps today</p>
+                                </div>
+                            </div>
+                            <div class="location-info">
+                                <span>📍 Mumbai, Maharashtra</span>
+                                <span class="geofence-status safe">Inside Safe Zone</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Throat Vibration Monitor -->
+                <div class="card throat-monitor">
+                    <div class="card__body">
+                        <h4>🎵 Real-Time Throat Vibrations</h4>
+                        <div class="throat-waveform">
+                            <canvas id="throatVibrationsCanvas" width="300" height="100"></canvas>
+                        </div>
+                        <div class="throat-analysis">
+                            <span>Pattern: Normal Swallowing</span>
+                            <span>Choking Risk: ✅ Low</span>
+                            <span>Voice Health: 92%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Status -->
+                <div class="card emergency-status">
+                    <div class="card__body">
+                        <h4>🚨 Emergency Status</h4>
+                        <div class="emergency-indicators">
+                            <div class="indicator safe">
+                                <span class="indicator-light green"></span>
+                                <div>
+                                    <strong>All Clear</strong>
+                                    <p>No emergencies detected</p>
+                                </div>
+                            </div>
+                            <div class="sos-button">
+                                <button class="btn btn--primary" onclick="triggerSOS()">🆘 Manual SOS</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card quick-actions">
+                    <div class="card__body">
+                        <h4>⚡ Quick Actions</h4>
+                        <div class="action-grid">
+                            <button class="btn btn--secondary btn--sm" onclick="syncDevice()">🔄 Sync</button>
+                            <button class="btn btn--secondary btn--sm" onclick="generateReport()">📄 Report</button>
+                            <button class="btn btn--secondary btn--sm" onclick="callDoctor()">👨‍⚕️ Call Dr.</button>
+                            <button class="btn btn--secondary btn--sm" onclick="medicationReminder()">💊 Meds</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Today's Summary -->
+                <div class="card daily-summary">
+                    <div class="card__body">
+                        <h4>📅 Today's Health Summary</h4>
+                        <div class="summary-items">
+                            <div class="summary-item">
+                                <span class="summary-icon">💓</span>
+                                <div>
+                                    <strong>Avg HR: 78 BPM</strong>
+                                    <p>Within normal range</p>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-icon">😌</span>
+                                <div>
+                                    <strong>Stress: Low (23%)</strong>
+                                    <p>Good mental state</p>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-icon">🗣️</span>
+                                <div>
+                                    <strong>Voice Health: 92%</strong>
+                                    <p>Clear throat patterns</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Monitoring Section -->
+        <section id="monitoring" class="content-section">
+            <div class="section-header">
+                <h1>Advanced Live Monitoring</h1>
+                <div class="monitoring-controls">
+                    <button class="btn btn--outline btn--sm" onclick="pauseMonitoring()">⏸️ Pause</button>
+                    <button class="btn btn--secondary btn--sm" onclick="exportData()">📤 Export</button>
+                </div>
+            </div>
+
+            <div class="monitoring-grid">
+                <!-- ECG Waveform -->
+                <div class="card ecg-card large">
+                    <div class="card__body">
+                        <h4>💓 ECG Real-Time Waveform</h4>
+                        <div class="ecg-display">
+                            <canvas id="ecgCanvas" width="800" height="200"></canvas>
+                        </div>
+                        <div class="ecg-analysis">
+                            <div class="ecg-stat">
+                                <strong>Rhythm:</strong> Normal Sinus
+                            </div>
+                            <div class="ecg-stat">
+                                <strong>QRS:</strong> 0.08s
+                            </div>
+                            <div class="ecg-stat">
+                                <strong>Heart Rate:</strong> 78 BPM
+                            </div>
+                            <div class="ecg-stat arrhythmia">
+                                <strong>Arrhythmia:</strong> None Detected
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-Sensor Fusion -->
+                <div class="card sensor-fusion">
+                    <div class="card__body">
+                        <h4>🔬 Multi-Sensor Data Fusion</h4>
+                        <div class="chart-container" style="position: relative; height: 250px;">
+                            <canvas id="sensorFusionChart"></canvas>
+                        </div>
+                        <div class="fusion-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #1FB8CD;"></span>
+                                ECG Signal
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #FFC185;"></span>
+                                Piezo Vibrations
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #B4413C;"></span>
+                                Accelerometer
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fall Detection System -->
+                <div class="card fall-detection">
+                    <div class="card__body">
+                        <h4>🤕 Advanced Fall Detection</h4>
+                        <div class="fall-status">
+                            <div class="fall-indicator safe">
+                                <span class="indicator-light green"></span>
+                                <strong>No Fall Detected</strong>
+                            </div>
+                            <div class="fall-sensitivity">
+                                <label>Sensitivity Level:</label>
+                                <input type="range" min="1" max="10" value="7" class="sensitivity-slider">
+                                <span>High</span>
+                            </div>
+                        </div>
+                        <div class="accelerometer-data">
+                            <div class="axis-data">
+                                <span>X: 0.2g</span>
+                                <span>Y: 0.1g</span>
+                                <span>Z: 9.8g</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Center -->
+        <section id="emergency" class="content-section">
+            <div class="section-header">
+                <h1>🚨 Emergency Response Center</h1>
+                <div class="emergency-status-indicator">
+                    <span class="status-light safe"></span>
+                    <span>All Systems Operational</span>
+                </div>
+            </div>
+
+            <div class="emergency-grid">
+                <!-- Auto-Emergency System -->
+                <div class="card auto-emergency-card">
+                    <div class="card__body">
+                        <h4>🤖 Automatic Emergency Detection</h4>
+                        <div class="emergency-types">
+                            <div class="emergency-type">
+                                <span class="emergency-icon">🫁</span>
+                                <div>
+                                    <strong>Choking Detection</strong>
+                                    <p>Status: ✅ Monitoring</p>
+                                    <div class="auto-response">Auto-calls ambulance in 10s</div>
+                                </div>
+                            </div>
+                            <div class="emergency-type">
+                                <span class="emergency-icon">💓</span>
+                                <div>
+                                    <strong>Cardiac Event</strong>
+                                    <p>Status: ✅ Monitoring</p>
+                                    <div class="auto-response">Auto-calls nearest hospital</div>
+                                </div>
+                            </div>
+                            <div class="emergency-type">
+                                <span class="emergency-icon">🤕</span>
+                                <div>
+                                    <strong>Fall Detection</strong>
+                                    <p>Status: ✅ Monitoring</p>
+                                    <div class="auto-response">Auto-alerts family + EMS</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manual Emergency Triggers -->
+                <div class="card manual-emergency">
+                    <div class="card__body">
+                        <h4>🆘 Manual Emergency Triggers</h4>
+                        <div class="emergency-buttons">
+                            <button class="emergency-btn large choking" onclick="triggerEmergency('choking')">
+                                <span class="btn-icon">🫁</span>
+                                <div>
+                                    <strong>Choking</strong>
+                                    <small>Auto-call in 10s</small>
+                                </div>
+                            </button>
+                            <button class="emergency-btn large cardiac" onclick="triggerEmergency('cardiac')">
+                                <span class="btn-icon">💓</span>
+                                <div>
+                                    <strong>Heart Attack</strong>
+                                    <small>Immediate 112 call</small>
+                                </div>
+                            </button>
+                            <button class="emergency-btn large medical" onclick="triggerEmergency('medical')">
+                                <span class="btn-icon">🏥</span>
+                                <div>
+                                    <strong>Medical Help</strong>
+                                    <small>Alert family & doctor</small>
+                                </div>
+                            </button>
+                            <button class="emergency-btn large general" onclick="triggerEmergency('general')">
+                                <span class="btn-icon">🆘</span>
+                                <div>
+                                    <strong>General SOS</strong>
+                                    <small>All contacts notified</small>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location & Response -->
+                <div class="card emergency-location">
+                    <div class="card__body">
+                        <h4>📍 Emergency Location Services</h4>
+                        <div class="location-details">
+                            <div class="current-location">
+                                <strong>Current Location:</strong>
+                                <p>19.0760°N, 72.8777°E</p>
+                                <p>Mumbai, Maharashtra, India</p>
+                                <span class="accuracy">±3 meters accuracy</span>
+                            </div>
+                            <div class="response-info">
+                                <div class="response-time">
+                                    <strong>Nearest Hospital:</strong> Lilavati Hospital (1.2 km)
+                                </div>
+                                <div class="response-time">
+                                    <strong>ETA Ambulance:</strong> 8-12 minutes
+                                </div>
+                                <div class="response-time">
+                                    <strong>Emergency Contact:</strong> Sarah (Daughter)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency History -->
+                <div class="card emergency-history">
+                    <div class="card__body">
+                        <h4>📜 Recent Emergency Alerts</h4>
+                        <div class="emergency-log">
+                            <div class="log-item resolved">
+                                <span class="log-icon">🤕</span>
+                                <div>
+                                    <strong>Fall Detected</strong>
+                                    <p>1 week ago - Patient responded</p>
+                                    <span class="status-resolved">Resolved</span>
+                                </div>
+                            </div>
+                            <div class="log-item resolved">
+                                <span class="log-icon">💓</span>
+                                <div>
+                                    <strong>Irregular Heart Rhythm</strong>
+                                    <p>2 days ago - Family notified</p>
+                                    <span class="status-resolved">Resolved</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Analytics -->
+        <section id="analytics" class="content-section">
+            <div class="section-header">
+                <h1>📈 Advanced Health Analytics</h1>
+                <div class="analytics-controls">
+                    <select class="form-control" onchange="changeTimeRange(this.value)">
+                        <option value="7d">Last 7 Days</option>
+                        <option value="30d">Last 30 Days</option>
+                        <option value="90d">Last 90 Days</option>
+                    </select>
+                    <button class="btn btn--primary" onclick="generateDetailedReport()">📊 Detailed Report</button>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <!-- Comprehensive Health Trends -->
+                <div class="card trends-card large">
+                    <div class="card__body">
+                        <h4>📊 Multi-Metric Health Trends</h4>
+                        <div class="chart-container" style="position: relative; height: 350px;">
+                            <canvas id="healthTrendsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heart Rate Variability -->
+                <div class="card hrv-analysis">
+                    <div class="card__body">
+                        <h4>💓 Heart Rate Variability Analysis</h4>
+                        <div class="hrv-metrics">
+                            <div class="hrv-metric">
+                                <strong>RMSSD:</strong> 42ms
+                                <span class="status status--success">Normal</span>
+                            </div>
+                            <div class="hrv-metric">
+                                <strong>SDNN:</strong> 51ms
+                                <span class="status status--success">Good</span>
+                            </div>
+                            <div class="hrv-metric">
+                                <strong>Stress Score:</strong> 23/100
+                                <span class="status status--success">Low</span>
+                            </div>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 200px;">
+                            <canvas id="hrvChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sleep Analysis -->
+                <div class="card sleep-analysis">
+                    <div class="card__body">
+                        <h4>😴 Advanced Sleep Analysis</h4>
+                        <div class="sleep-metrics">
+                            <div class="sleep-score">
+                                <div class="score-circle">
+                                    <span class="score">85</span>
+                                </div>
+                                <p>Sleep Score</p>
+                            </div>
+                            <div class="sleep-breakdown">
+                                <div class="sleep-phase">
+                                    <span class="phase-color deep"></span>
+                                    Deep: 2.1h
+                                </div>
+                                <div class="sleep-phase">
+                                    <span class="phase-color light"></span>
+                                    Light: 4.2h
+                                </div>
+                                <div class="sleep-phase">
+                                    <span class="phase-color rem"></span>
+                                    REM: 1.3h
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Throat Health Analytics -->
+                <div class="card throat-analytics">
+                    <div class="card__body">
+                        <h4>🗣️ Voice & Throat Health Analytics</h4>
+                        <div class="throat-metrics">
+                            <div class="metric">
+                                <strong>Voice Clarity:</strong> 92%
+                                <div class="metric-bar">
+                                    <div class="fill" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div class="metric">
+                                <strong>Vocal Strain:</strong> Low
+                                <div class="metric-bar">
+                                    <div class="fill low" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            <div class="metric">
+                                <strong>Throat Health:</strong> Good
+                                <div class="metric-bar">
+                                    <div class="fill good" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="throat-recommendations">
+                            <h5>💡 Recommendations:</h5>
+                            <ul>
+                                <li>Continue adequate hydration</li>
+                                <li>Voice patterns are healthy</li>
+                                <li>No throat strain detected</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family Circle -->
+        <section id="family" class="content-section">
+            <div class="section-header">
+                <h1>👨‍👩‍👧‍👦 Family Connect Dashboard</h1>
+                <button class="btn btn--secondary" onclick="inviteFamily()">➕ Invite Family Member</button>
+            </div>
+
+            <div class="family-grid">
+                <!-- Family Members -->
+                <div class="card family-members">
+                    <div class="card__body">
+                        <h4>👥 Connected Family Members</h4>
+                        <div class="family-list">
+                            <div class="family-member">
+                                <div class="member-avatar">👩</div>
+                                <div class="member-info">
+                                    <strong>Sarah Smith</strong>
+                                    <p>Daughter • Full Access</p>
+                                    <span class="last-viewed">Viewed 2 min ago</span>
+                                </div>
+                                <div class="member-status online">Online</div>
+                            </div>
+                            <div class="family-member">
+                                <div class="member-avatar">👨‍⚕️</div>
+                                <div class="member-info">
+                                    <strong>Dr. Johnson</strong>
+                                    <p>Cardiologist • Medical Access</p>
+                                    <span class="last-viewed">Viewed 1 hour ago</span>
+                                </div>
+                                <div class="member-status away">Away</div>
+                            </div>
+                            <div class="family-member">
+                                <div class="member-avatar">👨</div>
+                                <div class="member-info">
+                                    <strong>Raj Smith</strong>
+                                    <p>Son • Summary Access</p>
+                                    <span class="last-viewed">Viewed 1 day ago</span>
+                                </div>
+                                <div class="member-status offline">Offline</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Sharing -->
+                <div class="card realtime-sharing">
+                    <div class="card__body">
+                        <h4>📊 Real-Time Health Sharing</h4>
+                        <div class="sharing-status">
+                            <div class="share-toggle">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Share vital signs live</span>
+                            </div>
+                            <div class="share-toggle">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Location sharing</span>
+                            </div>
+                            <div class="share-toggle">
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Voice health data</span>
+                            </div>
+                        </div>
+                        <div class="family-alerts">
+                            <h5>🔔 Family Alert Settings</h5>
+                            <div class="alert-setting">
+                                <strong>Sarah:</strong> All alerts enabled
+                            </div>
+                            <div class="alert-setting">
+                                <strong>Dr. Johnson:</strong> Critical only
+                            </div>
+                            <div class="alert-setting">
+                                <strong>Raj:</strong> Emergency only
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Family Communication -->
+                <div class="card family-communication">
+                    <div class="card__body">
+                        <h4>💬 Family Messages</h4>
+                        <div class="message-list">
+                            <div class="message">
+                                <strong>Sarah:</strong> "Dad, your heart rate looks great today! 💓"
+                                <span class="message-time">2 hours ago</span>
+                            </div>
+                            <div class="message">
+                                <strong>Dr. Johnson:</strong> "Medication compliance is excellent. Keep it up!"
+                                <span class="message-time">Yesterday</span>
+                            </div>
+                        </div>
+                        <div class="message-input">
+                            <input type="text" class="form-control" placeholder="Send a message to family...">
+                            <button class="btn btn--primary btn--sm">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical Portal -->
+        <section id="medical" class="content-section">
+            <div class="section-header">
+                <h1>🏥 Medical Professional Portal</h1>
+                <button class="btn btn--secondary" onclick="scheduleAppointment()">📅 Schedule Appointment</button>
+            </div>
+
+            <div class="medical-grid">
+                <!-- Doctor's Dashboard -->
+                <div class="card doctor-dashboard">
+                    <div class="card__body">
+                        <h4>👨‍⚕️ Doctor Remote Access</h4>
+                        <div class="doctor-info">
+                            <div class="doctor-card">
+                                <div class="doctor-avatar">👨‍⚕️</div>
+                                <div>
+                                    <strong>Dr. Michael Johnson</strong>
+                                    <p>Cardiologist</p>
+                                    <p>Last review: 3 days ago</p>
+                                </div>
+                                <div class="doctor-status">
+                                    <span class="status status--success">Available</span>
+                                </div>
+                            </div>
+                            <div class="doctor-permissions">
+                                <h5>Access Permissions:</h5>
+                                <ul>
+                                    <li>✅ Real-time vitals</li>
+                                    <li>✅ Historical data</li>
+                                    <li>✅ Emergency alerts</li>
+                                    <li>✅ Medication management</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Reports -->
+                <div class="card medical-reports">
+                    <div class="card__body">
+                        <h4>📋 Medical Reports & Data Export</h4>
+                        <div class="report-list">
+                            <div class="report-item">
+                                <span class="report-icon">📊</span>
+                                <div>
+                                    <strong>Weekly Health Summary</strong>
+                                    <p>Generated for Dr. Johnson</p>
+                                </div>
+                                <button class="btn btn--outline btn--sm">📤 Send</button>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-icon">💓</span>
+                                <div>
+                                    <strong>ECG Analysis Report</strong>
+                                    <p>7-day continuous monitoring</p>
+                                </div>
+                                <button class="btn btn--outline btn--sm">📤 Send</button>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-icon">🗣️</span>
+                                <div>
+                                    <strong>Throat Health Assessment</strong>
+                                    <p>Voice patterns & swallowing</p>
+                                </div>
+                                <button class="btn btn--outline btn--sm">📤 Send</button>
+                            </div>
+                        </div>
+                        <div class="export-options">
+                            <button class="btn btn--primary" onclick="exportMedicalData()">📄 Export PDF</button>
+                            <button class="btn btn--secondary" onclick="exportCSV()">📈 Export CSV</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Medical ID -->
+                <div class="card emergency-id">
+                    <div class="card__body">
+                        <h4>🆔 Digital Emergency Medical ID</h4>
+                        <div class="medical-id-card">
+                            <div class="id-header">
+                                <strong>John Smith</strong>
+                                <span class="id-number">AEGIS-2025-7834</span>
+                            </div>
+                            <div class="medical-info">
+                                <div class="info-section">
+                                    <strong>Blood Type:</strong> A+
+                                </div>
+                                <div class="info-section">
+                                    <strong>Allergies:</strong> Penicillin, Shellfish
+                                </div>
+                                <div class="info-section">
+                                    <strong>Conditions:</strong>
+                                    <ul>
+                                        <li>Type 2 Diabetes</li>
+                                        <li>Hypertension</li>
+                                        <li>Previous MI (2019)</li>
+                                    </ul>
+                                </div>
+                                <div class="info-section">
+                                    <strong>Current Medications:</strong>
+                                    <ul>
+                                        <li>Lisinopril 10mg - Morning</li>
+                                        <li>Metformin 500mg - Twice daily</li>
+                                        <li>Aspirin 81mg - Evening</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="emergency-contacts-id">
+                                <strong>Emergency Contacts:</strong>
+                                <div>Sarah Smith: +91-9876543210</div>
+                                <div>Dr. Johnson: +91-9123456789</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Insights -->
+        <section id="ai" class="content-section">
+            <div class="section-header">
+                <h1>🤖 AI Health Insights & Predictions</h1>
+                <button class="btn btn--secondary" onclick="refreshAIAnalysis()">🔄 Refresh Analysis</button>
+            </div>
+
+            <div class="ai-grid">
+                <!-- Daily AI Journal -->
+                <div class="card ai-journal">
+                    <div class="card__body">
+                        <h4>📖 AI-Generated Daily Health Journal</h4>
+                        <div class="ai-summary">
+                            <div class="journal-entry today">
+                                <h5>Today's Summary</h5>
+                                <p>"Your throat vibrations show normal swallowing patterns with no choking risk detected. ECG remains stable with occasional PACs within normal limits. Posture analysis shows excellent alignment - 85% upright time today. Heart rate variability indicates good autonomic balance. Continue current medication regimen."</p>
+                                <span class="ai-confidence">AI Confidence: 94%</span>
+                            </div>
+                        </div>
+                        <div class="journal-history">
+                            <h5>Previous Entries</h5>
+                            <div class="journal-entry">
+                                <strong>Yesterday:</strong> "Sleep quality improved with 7.8 hours total rest. Morning heart rate slightly elevated but normalized after medication."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predictive Analytics -->
+                <div class="card ai-predictions">
+                    <div class="card__body">
+                        <h4>🔮 Health Predictions & Risk Assessment</h4>
+                        <div class="prediction-list">
+                            <div class="prediction-item medium-risk">
+                                <div class="prediction-icon">📊</div>
+                                <div>
+                                    <strong>Stress Level Increase</strong>
+                                    <p>Predicted for tomorrow afternoon based on 7-day patterns</p>
+                                    <div class="prediction-details">
+                                        <span>Confidence: 78%</span>
+                                        <span>Risk: Medium</span>
+                                    </div>
+                                    <div class="recommendation">💡 Consider scheduling relaxation activities</div>
+                                </div>
+                            </div>
+                            <div class="prediction-item low-risk">
+                                <div class="prediction-icon">😴</div>
+                                <div>
+                                    <strong>Sleep Quality Optimization</strong>
+                                    <p>Potential for improved sleep quality with evening routine changes</p>
+                                    <div class="prediction-details">
+                                        <span>Confidence: 82%</span>
+                                        <span>Benefit: High</span>
+                                    </div>
+                                    <div class="recommendation">💡 Reduce screen time after 9 PM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Health AI -->
+                <div class="card voice-ai">
+                    <div class="card__body">
+                        <h4>🎤 AI Voice Health Analysis</h4>
+                        <div class="voice-metrics">
+                            <div class="voice-metric">
+                                <strong>Speech Clarity:</strong> 92%
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div class="voice-metric">
+                                <strong>Vocal Strain:</strong> Low
+                                <div class="progress-bar">
+                                    <div class="progress low" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            <div class="voice-metric">
+                                <strong>Throat Health Score:</strong> Good (8.5/10)
+                                <div class="progress-bar">
+                                    <div class="progress good" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="voice-recommendations">
+                            <h5>🗣️ Voice Health Insights:</h5>
+                            <ul>
+                                <li>Voice patterns suggest slight morning hoarseness</li>
+                                <li>Throat hydration levels are optimal</li>
+                                <li>No concerning vocal changes detected</li>
+                                <li>Speech patterns indicate good cognitive health</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Medication Assistant -->
+                <div class="card medication-ai">
+                    <div class="card__body">
+                        <h4>💊 Smart Medication Management</h4>
+                        <div class="medication-schedule">
+                            <div class="next-med">
+                                <strong>Next Medication:</strong>
+                                <div class="med-info">
+                                    <span class="med-name">Lisinopril 10mg</span>
+                                    <span class="med-time">Due in 2h 15m</span>
+                                </div>
+                            </div>
+                            <div class="compliance-score">
+                                <strong>Compliance Score:</strong> 100%
+                                <div class="score-badge perfect">Perfect Week!</div>
+                            </div>
+                        </div>
+                        <div class="medication-insights">
+                            <h5>💡 AI Medication Insights:</h5>
+                            <ul>
+                                <li>Perfect adherence to medication schedule</li>
+                                <li>Morning medications show better absorption</li>
+                                <li>No drug interaction concerns detected</li>
+                            </ul>
+                        </div>
+                        <div class="medication-actions">
+                            <button class="btn btn--primary btn--sm" onclick="acknowledgeNextMed()">✅ Mark Taken</button>
+                            <button class="btn btn--outline btn--sm" onclick="snoozeMedication()">⏰ Snooze</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gamification -->
+        <section id="gamification" class="content-section">
+            <div class="section-header">
+                <h1>🏆 Health Goals & Achievements</h1>
+                <div class="current-score">
+                    <span>Current Score: 8,640 points</span>
+                    <span class="level">Level: Health Guardian</span>
+                </div>
+            </div>
+
+            <div class="gamification-grid">
+                <!-- Achievement System -->
+                <div class="card achievements">
+                    <div class="card__body">
+                        <h4>🏅 Recent Achievements</h4>
+                        <div class="achievement-list">
+                            <div class="achievement earned">
+                                <span class="achievement-icon">🔥</span>
+                                <div>
+                                    <strong>7-Day Streak</strong>
+                                    <p>Perfect health monitoring for a week</p>
+                                </div>
+                                <span class="points">+200 pts</span>
+                            </div>
+                            <div class="achievement earned">
+                                <span class="achievement-icon">🧘</span>
+                                <div>
+                                    <strong>Perfect Posture Day</strong>
+                                    <p>Maintained excellent posture all day</p>
+                                </div>
+                                <span class="points">+150 pts</span>
+                            </div>
+                            <div class="achievement earned">
+                                <span class="achievement-icon">💊</span>
+                                <div>
+                                    <strong>Medication Master</strong>
+                                    <p>100% medication compliance this week</p>
+                                </div>
+                                <span class="points">+300 pts</span>
+                            </div>
+                            <div class="achievement locked">
+                                <span class="achievement-icon">🏃‍♂️</span>
+                                <div>
+                                    <strong>Step Champion</strong>
+                                    <p>Reach 5,000 steps daily for 7 days</p>
+                                </div>
+                                <span class="progress">4/7 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Goals -->
+                <div class="card daily-goals">
+                    <div class="card__body">
+                        <h4>🎯 Daily Health Goals</h4>
+                        <div class="goal-list">
+                            <div class="goal">
+                                <div class="goal-header">
+                                    <strong>Daily Steps</strong>
+                                    <span class="goal-progress">73%</span>
+                                </div>
+                                <div class="goal-bar">
+                                    <div class="goal-fill" style="width: 73%"></div>
+                                </div>
+                                <div class="goal-details">2,900 / 4,000 steps</div>
+                            </div>
+                            <div class="goal completed">
+                                <div class="goal-header">
+                                    <strong>Sleep Quality</strong>
+                                    <span class="goal-progress">95%</span>
+                                </div>
+                                <div class="goal-bar">
+                                    <div class="goal-fill completed" style="width: 95%"></div>
+                                </div>
+                                <div class="goal-details">7.6 / 8.0 hours ✅</div>
+                            </div>
+                            <div class="goal completed">
+                                <div class="goal-header">
+                                    <strong>Medication Compliance</strong>
+                                    <span class="goal-progress">100%</span>
+                                </div>
+                                <div class="goal-bar">
+                                    <div class="goal-fill completed" style="width: 100%"></div>
+                                </div>
+                                <div class="goal-details">Perfect! ✅</div>
+                            </div>
+                        </div>
+                        <div class="today-points">
+                            <strong>Today's Points: +120</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Challenges -->
+                <div class="card health-challenges">
+                    <div class="card__body">
+                        <h4>🎮 Weekly Health Challenges</h4>
+                        <div class="challenge-list">
+                            <div class="challenge active">
+                                <div class="challenge-icon">🧘</div>
+                                <div>
+                                    <strong>Posture Perfect Week</strong>
+                                    <p>Maintain good posture 80% of the time</p>
+                                    <div class="challenge-progress">
+                                        <div class="progress-bar">
+                                            <div class="progress" style="width: 85%"></div>
+                                        </div>
+                                        <span>85% complete</span>
+                                    </div>
+                                </div>
+                                <span class="reward">+500 pts</span>
+                            </div>
+                            <div class="challenge upcoming">
+                                <div class="challenge-icon">💓</div>
+                                <div>
+                                    <strong>Heart Rate Zone Challenge</strong>
+                                    <p>Stay in optimal heart rate zone for 30 min daily</p>
+                                    <div class="challenge-status">Starts tomorrow</div>
+                                </div>
+                                <span class="reward">+400 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="card leaderboard">
+                    <div class="card__body">
+                        <h4>🏆 Family Health Leaderboard</h4>
+                        <div class="leaderboard-list">
+                            <div class="leaderboard-item rank-1">
+                                <span class="rank">🥇</span>
+                                <div>
+                                    <strong>John Smith (You)</strong>
+                                    <p>8,640 points</p>
+                                </div>
+                            </div>
+                            <div class="leaderboard-item rank-2">
+                                <span class="rank">🥈</span>
+                                <div>
+                                    <strong>Sarah Smith</strong>
+                                    <p>7,230 points</p>
+                                </div>
+                            </div>
+                            <div class="leaderboard-item rank-3">
+                                <span class="rank">🥉</span>
+                                <div>
+                                    <strong>Raj Smith</strong>
+                                    <p>6,140 points</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Features -->
+        <section id="smart" class="content-section">
+            <div class="section-header">
+                <h1>🏠 Smart Home & IoT Integration</h1>
+                <button class="btn btn--secondary" onclick="addSmartDevice()">➕ Add Device</button>
+            </div>
+
+            <div class="smart-grid">
+                <!-- Smart Home Devices -->
+                <div class="card smart-devices">
+                    <div class="card__body">
+                        <h4>🏠 Connected Smart Home Devices</h4>
+                        <div class="device-list">
+                            <div class="smart-device connected">
+                                <span class="device-icon">🔊</span>
+                                <div>
+                                    <strong>Alexa Echo Dot</strong>
+                                    <p>Living Room • Connected</p>
+                                    <div class="device-features">
+                                        ✅ Emergency voice alerts
+                                        ✅ Medication reminders
+                                    </div>
+                                </div>
+                                <span class="device-status online">Online</span>
+                            </div>
+                            <div class="smart-device connected">
+                                <span class="device-icon">🏠</span>
+                                <div>
+                                    <strong>Google Nest Hub</strong>
+                                    <p>Bedroom • Connected</p>
+                                    <div class="device-features">
+                                        ✅ Health dashboard display
+                                        ✅ Sleep monitoring alerts
+                                    </div>
+                                </div>
+                                <span class="device-status online">Online</span>
+                            </div>
+                            <div class="smart-device connected">
+                                <span class="device-icon">📱</span>
+                                <div>
+                                    <strong>Samsung SmartThings</strong>
+                                    <p>Whole Home • Connected</p>
+                                    <div class="device-features">
+                                        ✅ Automatic emergency lighting
+                                        ✅ Door unlock for EMS
+                                    </div>
+                                </div>
+                                <span class="device-status online">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Geofencing -->
+                <div class="card geofencing">
+                    <div class="card__body">
+                        <h4>📍 Geofencing & Safe Zones</h4>
+                        <div class="geofence-status">
+                            <div class="current-zone safe">
+                                <span class="zone-icon">🏠</span>
+                                <div>
+                                    <strong>Current Zone: Home</strong>
+                                    <p>Inside safe zone</p>
+                                </div>
+                                <span class="zone-status safe">✅ Safe</span>
+                            </div>
+                        </div>
+                        <div class="safe-zones">
+                            <h5>🛡️ Configured Safe Zones:</h5>
+                            <div class="zone-list">
+                                <div class="zone-item active">
+                                    <span class="zone-color home"></span>
+                                    <strong>Home</strong>
+                                    <span class="zone-radius">100m radius</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-color hospital"></span>
+                                    <strong>Lilavati Hospital</strong>
+                                    <span class="zone-radius">50m radius</span>
+                                </div>
+                                <div class="zone-item">
+                                    <span class="zone-color pharmacy"></span>
+                                    <strong>Apollo Pharmacy</strong>
+                                    <span class="zone-radius">30m radius</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="geofence-alerts">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span>Alert family when leaving safe zones</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Silent Guardian Mode -->
+                <div class="card silent-guardian">
+                    <div class="card__body">
+                        <h4>🌙 Silent Guardian Mode</h4>
+                        <div class="guardian-status active">
+                            <span class="guardian-icon">🛡️</span>
+                            <div>
+                                <strong>Silent Guardian: ACTIVE</strong>
+                                <p>Background monitoring enabled 24/7</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="guardian-features">
+                            <h5>🔍 Guardian Features:</h5>
+                            <div class="feature-list">
+                                <div class="guardian-feature">
+                                    <span class="feature-icon">🫁</span>
+                                    <div>
+                                        <strong>Choking Detection</strong>
+                                        <p>Continuous throat pattern monitoring</p>
+                                    </div>
+                                    <span class="feature-status active">Active</span>
+                                </div>
+                                <div class="guardian-feature">
+                                    <span class="feature-icon">💓</span>
+                                    <div>
+                                        <strong>Cardiac Event Detection</strong>
+                                        <p>Real-time ECG analysis</p>
+                                    </div>
+                                    <span class="feature-status active">Active</span>
+                                </div>
+                                <div class="guardian-feature">
+                                    <span class="feature-icon">🤕</span>
+                                    <div>
+                                        <strong>Fall Detection</strong>
+                                        <p>Motion pattern analysis</p>
+                                    </div>
+                                    <span class="feature-status active">Active</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Automation -->
+                <div class="card smart-automation">
+                    <div class="card__body">
+                        <h4>⚙️ Emergency Automation Rules</h4>
+                        <div class="automation-list">
+                            <div class="automation-rule">
+                                <div class="rule-trigger">
+                                    <strong>IF:</strong> Choking detected
+                                </div>
+                                <div class="rule-actions">
+                                    <strong>THEN:</strong>
+                                    <ul>
+                                        <li>📞 Auto-call 112 emergency</li>
+                                        <li>🔊 Announce on all smart speakers</li>
+                                        <li>🚪 Unlock front door automatically</li>
+                                        <li>💡 Turn on all lights</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="automation-rule">
+                                <div class="rule-trigger">
+                                    <strong>IF:</strong> Heart attack detected
+                                </div>
+                                <div class="rule-actions">
+                                    <strong>THEN:</strong>
+                                    <ul>
+                                        <li>📞 Call nearest hospital directly</li>
+                                        <li>📱 Alert all family members</li>
+                                        <li>🏥 Send medical data to EMTs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Patient Profile -->
+        <section id="profile" class="content-section">
+            <div class="section-header">
+                <h1>👤 Patient Profile & Settings</h1>
+                <button class="btn btn--secondary" onclick="editProfile()">✏️ Edit Profile</button>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Basic Information -->
+                <div class="card profile-basic">
+                    <div class="card__body">
+                        <div class="profile-header">
+                            <div class="profile-avatar large">👤</div>
+                            <div>
+                                <h3>John Smith</h3>
+                                <p>Medical ID: AEGIS-2025-7834</p>
+                                <div class="profile-details">
+                                    <span>Age: 72 • Male • A+</span>
+                                    <span>Height: 168 cm • Weight: 75 kg</span>
+                                </div>
+                                <div class="risk-profile">
+                                    <span class="risk-badge high">High Risk - Cardiac + Choking</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Conditions -->
+                <div class="card medical-conditions">
+                    <div class="card__body">
+                        <h4>🏥 Medical Conditions</h4>
+                        <div class="condition-list">
+                            <div class="condition-item">
+                                <span class="condition-icon">🩺</span>
+                                <div>
+                                    <strong>Type 2 Diabetes</strong>
+                                    <p>Diagnosed: 2018 • Well controlled</p>
+                                </div>
+                            </div>
+                            <div class="condition-item">
+                                <span class="condition-icon">💓</span>
+                                <div>
+                                    <strong>Hypertension</strong>
+                                    <p>Diagnosed: 2015 • On medication</p>
+                                </div>
+                            </div>
+                            <div class="condition-item">
+                                <span class="condition-icon">🏥</span>
+                                <div>
+                                    <strong>Previous MI (2019)</strong>
+                                    <p>Recovered • Regular monitoring</p>
+                                </div>
+                            </div>
+                            <div class="condition-item">
+                                <span class="condition-icon">🗣️</span>
+                                <div>
+                                    <strong>Dysphagia Risk</strong>
+                                    <p>Mild • Necklace monitoring</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Medications -->
+                <div class="card current-medications">
+                    <div class="card__body">
+                        <h4>💊 Current Medications</h4>
+                        <div class="medication-list">
+                            <div class="medication-item">
+                                <span class="med-icon">💊</span>
+                                <div>
+                                    <strong>Lisinopril 10mg</strong>
+                                    <p>Once daily - Morning with breakfast</p>
+                                    <div class="med-compliance">Compliance: 100%</div>
+                                </div>
+                                <span class="next-dose">Next: 8:00 AM</span>
+                            </div>
+                            <div class="medication-item">
+                                <span class="med-icon">💊</span>
+                                <div>
+                                    <strong>Metformin 500mg</strong>
+                                    <p>Twice daily - With meals</p>
+                                    <div class="med-compliance">Compliance: 98%</div>
+                                </div>
+                                <span class="next-dose">Next: 7:00 PM</span>
+                            </div>
+                            <div class="medication-item">
+                                <span class="med-icon">💊</span>
+                                <div>
+                                    <strong>Aspirin 81mg</strong>
+                                    <p>Once daily - Evening</p>
+                                    <div class="med-compliance">Compliance: 100%</div>
+                                </div>
+                                <span class="next-dose">Next: 9:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Contacts -->
+                <div class="card emergency-contacts">
+                    <div class="card__body">
+                        <h4>📞 Emergency Contacts</h4>
+                        <div class="contact-list">
+                            <div class="contact-item priority-1">
+                                <div class="contact-avatar">👩</div>
+                                <div>
+                                    <strong>Sarah Smith</strong>
+                                    <p>Daughter • Priority 1</p>
+                                    <span class="contact-phone">📞 +91-9876543210</span>
+                                </div>
+                                <span class="contact-priority">1</span>
+                            </div>
+                            <div class="contact-item priority-2">
+                                <div class="contact-avatar">👨‍⚕️</div>
+                                <div>
+                                    <strong>Dr. Michael Johnson</strong>
+                                    <p>Cardiologist • Priority 2</p>
+                                    <span class="contact-phone">📞 +91-9123456789</span>
+                                </div>
+                                <span class="contact-priority">2</span>
+                            </div>
+                            <div class="contact-item priority-3">
+                                <div class="contact-avatar">🏥</div>
+                                <div>
+                                    <strong>Mumbai Emergency Services</strong>
+                                    <p>Hospital • Priority 3</p>
+                                    <span class="contact-phone">📞 112</span>
+                                </div>
+                                <span class="contact-priority">3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device Settings -->
+                <div class="card device-settings">
+                    <div class="card__body">
+                        <h4>⚙️ Necklace Device Settings</h4>
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div>
+                                    <strong>Emergency Detection Sensitivity</strong>
+                                    <p>How sensitive should emergency detection be?</p>
+                                </div>
+                                <select class="form-control">
+                                    <option>Low</option>
+                                    <option>Medium</option>
+                                    <option selected>High</option>
+                                    <option>Maximum</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <strong>Auto-Call Delay</strong>
+                                    <p>Delay before auto-calling emergency services</p>
+                                </div>
+                                <select class="form-control">
+                                    <option>Immediate</option>
+                                    <option selected>10 seconds</option>
+                                    <option>30 seconds</option>
+                                    <option>60 seconds</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <strong>Voice Health Monitoring</strong>
+                                    <p>Monitor voice patterns for early detection</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div>
+                                    <strong>Family Location Sharing</strong>
+                                    <p>Share location with family members</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="device-status-settings">
+                            <h5>📊 Device Status</h5>
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span>🔋 Battery:</span>
+                                    <strong>87%</strong>
+                                </div>
+                                <div class="status-item">
+                                    <span>📡 Signal:</span>
+                                    <strong>85%</strong>
+                                </div>
+                                <div class="status-item">
+                                    <span>🔗 Bluetooth:</span>
+                                    <strong>Connected</strong>
+                                </div>
+                                <div class="status-item">
+                                    <span>📍 GPS:</span>
+                                    <strong>Active</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
